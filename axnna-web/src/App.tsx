@@ -1,3 +1,4 @@
+import { Glass } from 'glisse';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
@@ -25,9 +26,9 @@ function CookieBanner() {
   if (!visible) return null;
 
   return (
-    <div className="cookie-banner">
-      <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.85rem', lineHeight: 1.5 }}>
-        We use essential cookies for secure sessions and theme preference. See our{' '}
+    <Glass className="cookie-banner" role="dialog" aria-label="Cookie preference">
+      <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '12px', lineHeight: 1.5 }}>
+        We use essential storage for pairing sessions and theme preference. See our{' '}
         <Link to="/legal/cookies" style={{ textDecoration: 'underline', color: 'var(--text-color)' }}>
           Cookie Policy
         </Link>
@@ -35,8 +36,8 @@ function CookieBanner() {
       </p>
       <button
         type="button"
-        className="button-primary"
-        style={{ width: '100%', padding: '0.55rem', fontSize: '0.85rem' }}
+        className="button-primary button-compact"
+        style={{ width: '100%' }}
         onClick={() => {
           localStorage.setItem('axnna_cookies_accepted', 'true');
           setVisible(false);
@@ -44,7 +45,7 @@ function CookieBanner() {
       >
         Accept
       </button>
-    </div>
+    </Glass>
   );
 }
 
@@ -122,71 +123,63 @@ function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div>
       <header className="layout-header">
-        <div className="header-inner">
-          <Link to="/" className="logo" aria-label="Axnna Home">
-            <AxnnaLogo size={28} />
-          </Link>
+        <Glass className="header-glass-bar">
+          <div className="header-inner">
+            <Link to="/" className="logo" aria-label="Axnna Home">
+              <AxnnaLogo size={26} />
+            </Link>
 
-          <nav className="header-nav" aria-label="Primary Navigation">
-            {navItems}
-          </nav>
+            <nav className="header-nav" aria-label="Primary Navigation">
+              {navItems}
+            </nav>
 
-          <div className="header-actions">
-            <button
-              type="button"
-              className="theme-toggle-btn"
-              onClick={toggleTheme}
-              aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
-            >
-              {isLight ? <Moon size={18} /> : <Sun size={18} />}
-            </button>
-            {location.pathname !== '/connect-telegram' && (
+            <div className="header-actions">
+              <button
+                type="button"
+                className="theme-toggle-btn"
+                onClick={toggleTheme}
+                aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
+              >
+                {isLight ? <Moon size={16} strokeWidth={1.5} /> : <Sun size={16} strokeWidth={1.5} />}
+              </button>
+              {location.pathname !== '/connect-telegram' && (
+                <Link
+                  to="/connect-telegram"
+                  className={hasSavedTg ? 'button-secondary header-cta' : 'button-primary header-cta'}
+                >
+                  {hasSavedTg && <span className="axnna-status-dot" />}
+                  <span>{hasSavedTg ? 'Telegram Connected' : 'Connect Telegram'}</span>
+                </Link>
+              )}
+              <button
+                type="button"
+                className="mobile-menu-btn"
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={mobileMenuOpen}
+              >
+                {mobileMenuOpen ? <X size={16} strokeWidth={1.5} /> : <Menu size={16} strokeWidth={1.5} />}
+              </button>
+            </div>
+          </div>
+
+          {mobileMenuOpen && (
+            <nav className="mobile-drawer" aria-label="Mobile Navigation">
+              {navItems}
               <Link
                 to="/connect-telegram"
-                className={hasSavedTg ? 'button-secondary header-cta' : 'button-primary header-cta'}
+                className={hasSavedTg ? 'button-secondary button-compact' : 'button-primary button-compact'}
+                style={{ marginTop: '8px' }}
               >
-                {hasSavedTg && (
-                  <span
-                    style={{
-                      width: 8,
-                      height: 8,
-                      borderRadius: '50%',
-                      backgroundColor: 'var(--success-color)',
-                      display: 'inline-block',
-                    }}
-                  />
-                )}
-                <span>{hasSavedTg ? 'Telegram Connected' : 'Connect to Telegram'}</span>
+                {hasSavedTg ? 'Telegram Connected' : 'Connect Telegram'}
               </Link>
-            )}
-            <button
-              type="button"
-              className="mobile-menu-btn"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
-            </button>
-          </div>
-        </div>
-
-        {mobileMenuOpen && (
-          <nav className="mobile-drawer" aria-label="Mobile Navigation">
-            {navItems}
-            <Link
-              to="/connect-telegram"
-              className={hasSavedTg ? 'button-secondary' : 'button-primary'}
-              style={{ marginTop: '0.5rem' }}
-            >
-              {hasSavedTg ? 'Telegram Connected' : 'Connect to Telegram'}
-            </Link>
-          </nav>
-        )}
+            </nav>
+          )}
+        </Glass>
       </header>
 
       <main>
-        <Suspense fallback={<div style={{ padding: '4rem', textAlign: 'center', color: 'var(--text-muted)' }}>Loading...</div>}>
+        <Suspense fallback={<div style={{ padding: '64px', textAlign: 'center', color: 'var(--text-muted)', fontSize: '14px' }}>Loading...</div>}>
           {children}
         </Suspense>
       </main>
@@ -195,10 +188,10 @@ function Layout({ children }: { children: React.ReactNode }) {
 
       <footer className="footer">
         <div className="footer-col">
-          <Link to="/" className="logo" style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--text-color)' }}>
-            <AxnnaLogo size={26} />
+          <Link to="/" className="logo" style={{ fontSize: '17px', fontWeight: 500, color: 'var(--text-color)' }}>
+            <AxnnaLogo size={24} />
           </Link>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', marginTop: '1rem', lineHeight: 1.5 }}>
+          <p style={{ color: 'var(--text-muted)', fontSize: '14px', marginTop: '12px', lineHeight: 1.55, maxWidth: '240px' }}>
             Deterministic market structure analysis delivered through Telegram.
           </p>
         </div>
@@ -236,13 +229,13 @@ export default function App() {
     <Layout>
       <Routes>
         <Route path="/" element={<Landing />} />
-        <Route path="/strategies" element={<div className="container" style={{ paddingTop: '2.25rem' }}><Strategies /></div>} />
+        <Route path="/strategies" element={<div className="container" style={{ paddingTop: '36px' }}><Strategies /></div>} />
         <Route path="/methodology" element={<Navigate to="/strategies" replace />} />
-        <Route path="/about" element={<div className="container" style={{ paddingTop: '2.25rem' }}><About /></div>} />
-        <Route path="/contact" element={<div className="container" style={{ paddingTop: '2.25rem' }}><Contact /></div>} />
-        <Route path="/faq" element={<div className="container" style={{ paddingTop: '2.25rem' }}><FAQ /></div>} />
-        <Route path="/status" element={<div className="container" style={{ paddingTop: '2.25rem' }}><Status /></div>} />
-        <Route path="/legal/:page" element={<div className="container" style={{ paddingTop: '2.25rem' }}><Legal /></div>} />
+        <Route path="/about" element={<div className="container" style={{ paddingTop: '36px' }}><About /></div>} />
+        <Route path="/contact" element={<div className="container" style={{ paddingTop: '36px' }}><Contact /></div>} />
+        <Route path="/faq" element={<div className="container" style={{ paddingTop: '36px' }}><FAQ /></div>} />
+        <Route path="/status" element={<div className="container" style={{ paddingTop: '36px' }}><Status /></div>} />
+        <Route path="/legal/:page" element={<div className="container" style={{ paddingTop: '36px' }}><Legal /></div>} />
         <Route path="/connect-telegram" element={<ConnectTelegram />} />
       </Routes>
     </Layout>

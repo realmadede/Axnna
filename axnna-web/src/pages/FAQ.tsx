@@ -4,7 +4,7 @@ import { ChevronDown } from 'lucide-react';
 const FAQS = [
   {
     q: 'What is Axnna?',
-    a: 'Axnna is an automated market-analysis engine. It monitors financial markets 24/5, evaluates structural alignment using a purely deterministic pipeline, and delivers formatted setup signals natively through Telegram.',
+    a: 'Axnna is an automated market-analysis engine. It monitors financial markets 24/5, evaluates structural alignment using a deterministic pipeline, and delivers formatted setup signals natively through Telegram.',
   },
   {
     q: 'How does Axnna work?',
@@ -44,7 +44,7 @@ const FAQS = [
   },
   {
     q: 'How do I connect Telegram?',
-    a: 'Click the "Connect to Telegram" button. You will be provided with a unique connection payload. Open the official bot or copy the /start command to link your account instantly.',
+    a: 'Click Connect Telegram. You will receive a one-time deep link. Open the official bot or copy the /start command to link your account instantly.',
   },
 ];
 
@@ -52,15 +52,15 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div style={{ maxWidth: '780px', margin: '0 auto', paddingBottom: '3rem' }}>
-      <h1 style={{ fontSize: 'clamp(1.75rem, 3.8vw, 2.35rem)', fontWeight: 700, letterSpacing: '-0.025em', marginBottom: '0.5rem' }}>
-        Frequently Asked Questions
+    <div style={{ maxWidth: '760px', margin: '0 auto', paddingBottom: '48px' }}>
+      <h1 className="page-title" style={{ marginBottom: '8px' }}>
+        Frequently asked questions
       </h1>
-      <p style={{ color: 'var(--text-muted)', fontSize: '0.96rem', marginBottom: '1.5rem' }}>
+      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', marginBottom: '24px' }}>
         Methodology boundaries, scoring thresholds, and Telegram setup.
       </p>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
         {FAQS.map((faq, i) => {
           const isOpen = openIndex === i;
           return (
@@ -73,12 +73,13 @@ export default function FAQ() {
               >
                 <span>{faq.q}</span>
                 <ChevronDown
-                  size={18}
+                  size={16}
+                  strokeWidth={1.5}
                   color="var(--text-muted)"
                   style={{
                     flexShrink: 0,
                     transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                    transition: 'transform 0.18s ease',
+                    transition: 'transform 160ms var(--ease-out)',
                   }}
                 />
               </button>

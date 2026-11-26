@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Activity, RefreshCw } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 import { formatDisplayTime, parseUtcTimestampMs } from '../utils/time';
 
 interface PublicSubsystem {
@@ -97,13 +97,11 @@ export default function Status() {
   const resolvedOverall = data ? resolveDisplayOverallStatus(data) : null;
 
   return (
-    <div style={{ maxWidth: '820px', margin: '0 auto', paddingBottom: '3rem', minHeight: '520px', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+    <div style={{ maxWidth: '820px', margin: '0 auto', paddingBottom: '48px', minHeight: '520px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
       <div className="admin-header">
         <div>
-          <h1 style={{ fontSize: 'clamp(1.65rem, 3.6vw, 2.15rem)', fontWeight: 700, letterSpacing: '-0.02em', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <Activity size={22} color="var(--accent-color)" /> System Status
-          </h1>
-          <p style={{ color: 'var(--text-muted)', marginTop: '0.35rem' }}>
+          <h1 className="page-title">System status</h1>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '15px', marginTop: '8px' }}>
             Operational availability for Axnna services and monitored instruments.
           </p>
         </div>
@@ -113,7 +111,7 @@ export default function Status() {
           onClick={loadStatus}
           disabled={loading}
         >
-          <RefreshCw size={15} className={loading ? 'status-spin' : undefined} />
+          <RefreshCw size={15} strokeWidth={1.5} className={loading ? 'status-spin' : undefined} />
           <span>{loading ? 'Checking...' : 'Refresh'}</span>
         </button>
       </div>
@@ -133,7 +131,7 @@ export default function Status() {
               {Array.from({ length: 6 }).map((_, idx) => (
                 <div key={idx} className="status-skeleton-row">
                   <div className="status-skeleton-line" style={{ width: '42%', height: '14px' }} />
-                  <div className="status-skeleton-line" style={{ width: '82px', height: '22px', borderRadius: '9999px' }} />
+                  <div className="status-skeleton-line" style={{ width: '82px', height: '22px', borderRadius: '6px' }} />
                   <div className="status-skeleton-line" style={{ width: '28%', height: '14px' }} />
                 </div>
               ))}
@@ -145,36 +143,36 @@ export default function Status() {
       {data && resolvedOverall && (
         <>
           <div className="axnna-surface status-card">
-            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '16px' }}>
               <div>
-                <div className="admin-kpi-label">Overall Status</div>
-                <div className="mono" style={{ fontSize: '1.35rem', fontWeight: 700, marginTop: '0.25rem' }}>
+                <div className="admin-kpi-label">Overall status</div>
+                <div className="mono" style={{ fontSize: '22px', fontWeight: 500, marginTop: '4px' }}>
                   {resolvedOverall.label}
                 </div>
                 {resolvedOverall.note && (
-                  <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
+                  <div style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '4px' }}>
                     {resolvedOverall.note}
                   </div>
                 )}
               </div>
               <span className={statusBadge(resolvedOverall.label)}>{resolvedOverall.label}</span>
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.5rem', fontSize: '0.84rem', color: 'var(--text-muted)' }}>
-              <span>Monitored instruments: <strong className="mono" style={{ color: 'var(--text-color)' }}>{data.monitoredInstruments.join(', ')}</strong></span>
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px', fontSize: '13px', color: 'var(--text-muted)', paddingTop: '8px', borderTop: '1px solid var(--border-color)' }}>
+              <span>Monitored instruments: <strong className="mono" style={{ color: 'var(--text-color)', fontWeight: 500 }}>{data.monitoredInstruments.join(', ')}</strong></span>
               <span className="mono">Checked: {formatTime(data.checkedAt)}</span>
             </div>
           </div>
 
           <div className="axnna-surface status-card">
-            <h2 style={{ fontSize: '1.1rem', fontWeight: 600 }}>Subsystems</h2>
+            <h2 style={{ fontSize: '16px', fontWeight: 500 }}>Subsystems</h2>
             <div className="status-list">
               {data.subsystems.map((sub) => (
                 <div key={sub.name} className="status-row">
                   <div className="status-row-name">
                     <span
                       style={{
-                        width: 8,
-                        height: 8,
+                        width: 7,
+                        height: 7,
                         borderRadius: '50%',
                         backgroundColor: statusDotColor(sub.status),
                         flexShrink: 0,
