@@ -29,7 +29,7 @@ export default function About() {
             Axnna is built on a simple premise: <strong>Silence is a valid signal.</strong>
           </p>
           <p style={{ color: 'var(--text-muted)', lineHeight: 1.8 }}>
-            We do not believe in generating constant alerts to justify a subscription. Our mathematical state engine requires strict alignment between Higher Timeframe bias, structural sweeps, displacement, and macroeconomic event safety. If a candidate setup scores a 58%, it is silently discarded. Only structures achieving our minimum 65% internal confidence threshold ever reach your Telegram inbox.
+            We do not believe in generating constant alerts to justify a subscription. Our mathematical state engine requires alignment between Higher Timeframe bias, structural sweeps, displacement, and macroeconomic event safety. If a candidate setup scores a 35%, it is silently discarded. Only structures achieving our minimum 40% internal confidence threshold ever reach your Telegram inbox.
           </p>
         </section>
 

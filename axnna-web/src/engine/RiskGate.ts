@@ -53,7 +53,7 @@ export function evaluateRiskGate(input: RiskGateInput): RiskGateDecision {
     signal,
     instrument,
     expectedStrategyVersion,
-    alertScoreThreshold = 65,
+    alertScoreThreshold = 40,
     fundamentalContext,
     confluence,
     hasCompletedMarketData,

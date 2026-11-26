@@ -11,7 +11,7 @@ For each instrument (`EURUSD`, `GBPUSD`, `USDJPY`, `XAUUSD`), `StrategyEngine` p
 1. **ATR & Range Tracking:** Updates smoothed True Range / ATR state deterministically.
 2. **HTF Bias (`1H`):** Synchronizes completed `1H` structure to establish higher-timeframe directional bias.
 3. **LTF Swing Confirmation (`5M`):** Identifies confirmed Buy-Side Liquidity (BSL) and Sell-Side Liquidity (SSL) levels strictly without lookahead (`t - N` confirmation).
-4. **Setup Pipeline:** Evaluates liquidity penetration and sweep -> displacement impulse -> Fair Value Gap (FVG) zone -> retracement entry, structural Stop Loss / Take Profit, Risk:Reward geometry, and weighted technical score (`ScoringModel`, passing at `>= 65`).
+4. **Setup Pipeline:** Evaluates liquidity penetration and sweep -> displacement impulse -> Fair Value Gap (FVG) zone -> retracement entry, structural Stop Loss / Take Profit, Risk:Reward geometry, and weighted technical score (`ScoringModel`, passing at `>= 40`).
 
 ## Persistence & Gap Recovery
 

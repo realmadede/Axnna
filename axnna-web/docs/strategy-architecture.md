@@ -9,6 +9,6 @@ Axnna operates on a versioned strategy architecture decoupled from external prov
 
 ## Signal & Risk Separation
 
-- **Candidate Detection (`StrategyEngine`):** Consumes normalized `1H` and `5M` `InternalCandle` feeds (`MarketDataValidator`) to score setups (`>= 65` threshold) without reading calendar or Telegram tables.
+- **Candidate Detection (`StrategyEngine`):** Consumes normalized `1H` and `5M` `InternalCandle` feeds (`MarketDataValidator`) to score setups (`>= 40` threshold) without reading calendar or Telegram tables.
 - **Fail-Closed Gate (`RiskGate.ts`):** Independently validates data freshness, session timing, structural geometry, duplicate signal suppression, and `FundamentalEngine` event risk before committing `'APPROVED'` / `'REJECTED'` to `risk_decisions` and `audit_events`.
 - **Simulated Track Record (`PaperTradingEngine.ts`):** Every `RiskGate`-approved signal spawns one `SIMULATION_ONLY` paper trade tracked conservatively on subsequent completed `5M` bars and exposed read-only via `GET /api/performance` and `/strategies`.

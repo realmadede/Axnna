@@ -21,7 +21,7 @@ Axnna combines a React + TypeScript + Vite SPA with a modular Cloudflare Worker 
 TwelveData (+ Tiingo fallback) + FreeEconomicCalendarProvider
   -> MarketDataValidator -> market_candles (D1)
   -> evaluateOpenPaperTrades (PaperTradingEngine)
-  -> StrategyEngine (1H HTF Bias -> 5M Liquidity/Displacement/FVG, score >= 65)
+  -> StrategyEngine (1H HTF Bias -> 5M Liquidity/Displacement/FVG, score >= 40)
   -> FundamentalEngine (currency exposure + event proximity + macro regime)
   -> evaluateRiskGate (fail-closed -> risk_decisions + audit_events)
   -> deliverTelegramAlerts (atomic SENDING claim) + registerPaperTradeFromApprovedSignal
@@ -34,7 +34,7 @@ Real-money broker execution does not exist (`SIMULATION_ONLY`). `signals.status`
 | Route | Method | Access | Behavior |
 | :--- | :--- | :--- | :--- |
 | `/api/status` | `GET` | Public | Sanitized overall status + subsystem health (`max-age=15`) |
-| `/api/performance` | `GET` | Public | Aggregate read-only paper trading KPIs, per-instrument & score bands (`65-74`, `75-84`, `85+`), 0 D1 writes (`max-age=300`) |
+| `/api/performance` | `GET` | Public | Aggregate read-only paper trading KPIs, per-instrument & score bands (`40-64`, `65-74`, `75-84`, `85+`), 0 D1 writes (`max-age=300`) |
 | `/api/fundamentals/:instrument` | `GET` | Public | Validated currency macro context (`EURUSD`, `GBPUSD`, `USDJPY`, `XAUUSD`) |
 | `/api/telegram/session` | `POST` | Public | Creates 10m UUID pairing token (D1 rate-limited `15/hr` per hashed actor) |
 | `/api/telegram/session/:token` | `GET` | Public | Polls `PENDING`, `CONNECTED` (`alreadyConnected?: true`), `DISCONNECTED`, `EXPIRED`, or `NOT_FOUND` |

@@ -6,7 +6,7 @@ Axnna isolates technical `StrategyEngine` rules from macroeconomic analysis (`Fu
 
 1. **Macro Currencies:** `USD`, `EUR`, `GBP`, `JPY` mapped across `EURUSD`, `GBPUSD`, `USDJPY`, and `XAUUSD`.
 2. **Economic Events (`economic_events`):** Scheduled and released macro indicators fetched centrally by `FreeEconomicCalendarProvider`.
-3. **Context vs Technical Rules:** Technical setup detection, scoring (`>= 65`), and SL/TP geometry run strictly on price structure (`1H` + `5M` candles). `FundamentalEngine` evaluates macro context and proximity risk afterward; `RiskGate` (`src/engine/RiskGate.ts`) then decides fail-closed whether an eligible setup can be alerted or paper-traded.
+3. **Context vs Technical Rules:** Technical setup detection, scoring (`>= 40`), and SL/TP geometry run strictly on price structure (`1H` + `5M` candles). `FundamentalEngine` evaluates macro context and proximity risk afterward; `RiskGate` (`src/engine/RiskGate.ts`) then decides fail-closed whether an eligible setup can be alerted or paper-traded.
 
 ## Cost Control & Caching
 

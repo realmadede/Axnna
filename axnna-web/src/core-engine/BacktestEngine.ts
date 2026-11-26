@@ -394,6 +394,7 @@ export class BacktestEngine {
     let totalHoldTime = 0;
     
     const bands: Record<string, { trades: number, wins: number, netR: number }> = {
+       '40-64': { trades: 0, wins: 0, netR: 0 },
        '65-69': { trades: 0, wins: 0, netR: 0 },
        '70-74': { trades: 0, wins: 0, netR: 0 },
        '75-79': { trades: 0, wins: 0, netR: 0 },
@@ -428,7 +429,8 @@ export class BacktestEngine {
        
        // Bands
        let band = '';
-       if (t.setupScore >= 65 && t.setupScore < 70) band = '65-69';
+       if (t.setupScore >= 40 && t.setupScore < 65) band = '40-64';
+       else if (t.setupScore >= 65 && t.setupScore < 70) band = '65-69';
        else if (t.setupScore >= 70 && t.setupScore < 75) band = '70-74';
        else if (t.setupScore >= 75 && t.setupScore < 80) band = '75-79';
        else if (t.setupScore >= 80 && t.setupScore < 90) band = '80-89';

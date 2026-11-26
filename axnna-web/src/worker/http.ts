@@ -182,11 +182,14 @@ function finalizeBucket<K extends string>(keyName: K, keyValue: string, bucket: 
   };
 }
 
-function resolveScoreBand(score: number | null): '65-74' | '75-84' | '85+' {
-  const n = Number(score ?? 65);
+type PerformanceScoreBand = '40-64' | '65-74' | '75-84' | '85+';
+
+function resolveScoreBand(score: number | null): PerformanceScoreBand {
+  const n = Number(score ?? 40);
   if (n >= 85) return '85+';
   if (n >= 75) return '75-84';
-  return '65-74';
+  if (n >= 65) return '65-74';
+  return '40-64';
 }
 
 export async function handlePublicPerformance(env: Env, corsHeaders: Record<string, string>): Promise<Response> {
@@ -210,8 +213,8 @@ export async function handlePublicPerformance(env: Env, corsHeaders: Record<stri
     const instBuckets = new Map<string, PerformanceBucketAccumulator>(
       SUPPORTED_INSTRUMENTS.map((inst) => [inst, { closedTrades: 0, wins: 0, losses: 0, totalR: 0 }])
     );
-    const bandKeys: Array<'65-74' | '75-84' | '85+'> = ['65-74', '75-84', '85+'];
-    const bandBuckets = new Map<'65-74' | '75-84' | '85+', PerformanceBucketAccumulator>(
+    const bandKeys: PerformanceScoreBand[] = ['40-64', '65-74', '75-84', '85+'];
+    const bandBuckets = new Map<PerformanceScoreBand, PerformanceBucketAccumulator>(
       bandKeys.map((band) => [band, { closedTrades: 0, wins: 0, losses: 0, totalR: 0 }])
     );
 
@@ -404,11 +407,11 @@ export async function handleBacktestRun(request: Request, env: Env, headers: Rec
         swingLengthHTF: 3,
         swingLengthLTF: 2,
         atrLength: 14,
-        displacementSizeMultiplier: 1.5,
-        displacementBodyRatio: 0.5,
-        displacementCloseLocation: 0.5,
-        fvgMinAtrRatio: 0.5,
-        alertScoreThreshold: 65,
+        displacementSizeMultiplier: 1.0,
+        displacementBodyRatio: 0.4,
+        displacementCloseLocation: 0.45,
+        fvgMinAtrRatio: 0.25,
+        alertScoreThreshold: 40,
       },
     };
 

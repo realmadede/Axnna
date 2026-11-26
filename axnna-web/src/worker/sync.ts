@@ -63,11 +63,11 @@ export async function runStrategyEngine(env: Env, instrument: string): Promise<v
     swingLengthHTF: 3,
     swingLengthLTF: 2,
     atrLength: 14,
-    displacementSizeMultiplier: 1.5,
-    displacementBodyRatio: 0.5,
-    displacementCloseLocation: 0.5,
-    fvgMinAtrRatio: 0.5,
-    alertScoreThreshold: 65,
+    displacementSizeMultiplier: 1.0,
+    displacementBodyRatio: 0.4,
+    displacementCloseLocation: 0.45,
+    fvgMinAtrRatio: 0.25,
+    alertScoreThreshold: 40,
   });
 
   const stateRow = (await env.DB.prepare(
@@ -224,7 +224,7 @@ export async function runStrategyEngine(env: Env, instrument: string): Promise<v
         signal: sig,
         instrument,
         expectedStrategyVersion: stratVer,
-        alertScoreThreshold: 65,
+        alertScoreThreshold: 40,
         fundamentalContext,
         confluence,
         hasCompletedMarketData: c5Chronological.length > 0 && c1Chronological.length > 0,

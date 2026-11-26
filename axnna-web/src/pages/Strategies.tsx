@@ -214,7 +214,7 @@ export default function Strategies() {
       <div className="axnna-surface" style={{ padding: '1.15rem 1.25rem', backgroundColor: 'var(--surface-elevated)' }}>
         <h3 style={{ fontSize: '0.96rem', fontWeight: 600, marginBottom: '0.4rem' }}>Transparency Notice</h3>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', lineHeight: 1.55 }}>
-          Macro rules are documented openly while exact scoring weights remain internal. Setups below <span className="mono">65</span> are silently discarded. Simulated performance includes modeled spread, slippage, and commission, and does not guarantee future results.
+          Macro rules are documented openly while exact scoring weights remain internal. Setups below <span className="mono">40</span> are silently discarded. Simulated performance includes modeled spread, slippage, and commission, and does not guarantee future results.
         </p>
       </div>
     </div>

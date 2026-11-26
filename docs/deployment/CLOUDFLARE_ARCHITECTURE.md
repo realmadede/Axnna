@@ -22,7 +22,7 @@ Axnna combines a React + TypeScript + Vite SPA with a unified Cloudflare Worker 
 | Route | Method | Access | Authentication / Protection |
 | :--- | :--- | :--- | :--- |
 | `/api/status` | `GET` | Public | Sanitized overall status & per-subsystem health (`evaluateSystemHealth`, `Cache-Control: public, max-age=15`); zero secrets or private rows |
-| `/api/performance` | `GET` | Public | Read-only aggregate paper trading KPIs, per-instrument & per-score-band (`65-74`, `75-84`, `85+`) breakdown, 0 D1 writes (`Cache-Control: public, max-age=300`) |
+| `/api/performance` | `GET` | Public | Read-only aggregate paper trading KPIs, per-instrument & per-score-band (`40-64`, `65-74`, `75-84`, `85+`) breakdown, 0 D1 writes (`Cache-Control: public, max-age=300`) |
 | `/api/fundamentals/:instrument` | `GET` | Public | Validates against `EURUSD`, `GBPUSD`, `USDJPY`, `XAUUSD`; returns cached macro context from `FundamentalEngine` |
 | `/api/telegram/session` | `POST` | Public | Creates 10-minute UUID pairing token in `telegram_connection_sessions`; D1 rate-limited (`15/hour` per actor hash) |
 | `/api/telegram/session/:token` | `GET` | Public | Returns session status (`PENDING`, `CONNECTED` with optional `alreadyConnected: true`, `DISCONNECTED`, `EXPIRED`, `NOT_FOUND`) |
@@ -37,7 +37,7 @@ All other `/api` and `/api/*` endpoints (including legacy removed admin routes) 
 1. **`*/15 * * * *` (`CRON_SYNC`, `mode: '5M_AND_STRATEGY'`):**
    - Refreshes `FreeEconomicCalendarProvider` when `provider_health_state` is stale (`>= 25m`).
    - Fetches `5M` candles across all 4 pairs (and refreshes `1H` only if D1 `1H` state is missing or older than 2 hours). Skips active fetches during FX weekend closes when recent session bars are cached.
-   - Evaluates open `paper_trades`, runs incremental `StrategyEngine` (`>= 65` score), evaluates `RiskGate`, sends Telegram alerts with atomic `SENDING` claim locks, and retries `RETRY_SCHEDULED` alerts / failed daily recaps.
+   - Evaluates open `paper_trades`, runs incremental `StrategyEngine` (`>= 40` score), evaluates `RiskGate`, sends Telegram alerts with atomic `SENDING` claim locks, and retries `RETRY_SCHEDULED` alerts / failed daily recaps.
 2. **`2 * * * *` (`CRON_1H_SYNC`, `mode: '1H_ONLY'`):**
    - Refreshes `1H` candles across all 4 pairs (`4` requests/hour), skipping weekends when already cached.
 3. **`0 21 * * *` (21:00 UTC Daily Recap & Maintenance):**

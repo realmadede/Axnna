@@ -23,12 +23,12 @@ const FAQS = [
     a: 'The Axnna Score (e.g., 78%) is an internal confidence metric representing how closely a setup aligns with our ideal structural and fundamental geometry.',
   },
   {
-    q: 'Why is 65% the minimum score?',
-    a: 'Axnna filters out noise. Any setup that scores below our strict 65% threshold is silently discarded to protect you from low-quality structures. You only hear from us when the numbers align.',
+    q: 'Why is 40% the minimum score?',
+    a: 'Axnna filters out weak noise while keeping valid setups accessible. Any setup that scores below our 40% threshold is silently discarded so only aligned structures reach Telegram.',
   },
   {
-    q: 'Does a 65% score mean a trade has a 65% chance of winning?',
-    a: 'NO. The Axnna score is an internal geometric alignment measurement, NOT a probability of profit. A 90% score simply means the structure is highly aligned to our model; it can still result in a financial loss.',
+    q: 'Does a 40% score mean a trade has a 40% chance of winning?',
+    a: 'NO. The Axnna score is an internal geometric alignment measurement, NOT a probability of profit. Even a 90% score simply means the structure is highly aligned to our model; it can still result in a financial loss.',
   },
   {
     q: 'Which markets does Axnna monitor?',

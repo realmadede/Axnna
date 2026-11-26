@@ -78,7 +78,7 @@ describe('Stage D Risk Gate, Paper Trading Lifecycle, Security Boundaries & Stag
       signal: makeCandidate(),
       instrument: 'EURUSD',
       expectedStrategyVersion: 'technical-v1',
-      alertScoreThreshold: 65,
+      alertScoreThreshold: 40,
       fundamentalContext: baseCtx,
       confluence: 'NEUTRAL' as const,
       hasCompletedMarketData: true,
@@ -88,6 +88,12 @@ describe('Stage D Risk Gate, Paper Trading Lifecycle, Security Boundaries & Stag
     };
 
     expect(evaluateRiskGate(baseInput).decision).toBe('APPROVED');
+    expect(
+      evaluateRiskGate({
+        ...baseInput,
+        signal: makeCandidate({ technicalScore: 45 }),
+      }).decision
+    ).toBe('APPROVED');
     expect(evaluateRiskGate({ ...baseInput, instrument: 'BTCUSD' }).reasonCode).toBe('UNSUPPORTED_INSTRUMENT');
     expect(evaluateRiskGate({ ...baseInput, expectedStrategyVersion: 'technical-v2' }).reasonCode).toBe('INVALID_STRATEGY_STATE');
     expect(evaluateRiskGate({ ...baseInput, hasCompletedMarketData: false }).reasonCode).toBe('MISSING_MARKET_DATA');
@@ -100,7 +106,7 @@ describe('Stage D Risk Gate, Paper Trading Lifecycle, Security Boundaries & Stag
     expect(
       evaluateRiskGate({
         ...baseInput,
-        signal: makeCandidate({ technicalScore: 64 }),
+        signal: makeCandidate({ technicalScore: 39 }),
       }).reasonCode
     ).toBe('SCORE_BELOW_THRESHOLD');
     expect(

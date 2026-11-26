@@ -36,7 +36,7 @@ function InstrumentStrip() {
 const COMPARISON_ROWS = [
   { label: 'Market Monitoring', manual: 'Constant screen time', groups: 'Human schedule', axnna: 'Multi-provider 24/5 feed' },
   { label: 'Macro Risk Gate', manual: 'Ad-hoc / missed news', groups: 'Rarely structured', axnna: 'Fail-closed macro veto' },
-  { label: 'Signal Filtering', manual: 'Emotional entries', groups: 'Opaque calls', axnna: 'Deterministic >= 65% rule' },
+  { label: 'Signal Filtering', manual: 'Emotional entries', groups: 'Opaque calls', axnna: 'Deterministic >= 40% rule' },
   { label: 'Delivery Channel', manual: 'Chart alerts everywhere', groups: 'Noisy chat spam', axnna: 'Telegram-native alerts' },
   { label: 'Audit & Tracking', manual: 'Unlogged discretion', groups: 'Cherry-picked stats', axnna: 'Forward paper tracked' },
 ];
@@ -159,7 +159,7 @@ function TelegramTabs() {
   const content: Record<'alert' | 'status' | 'recap', TabEntry> = {
     alert: {
       title: 'Automated Setup Alerts',
-      desc: 'Instant Telegram delivery whenever geometric alignment exceeds 65 points.',
+      desc: 'Instant Telegram delivery whenever geometric alignment reaches 40 points or higher.',
       prompt: 'Auto alert • 14:05 UTC',
       mock: (
         <div className="mono" style={{ fontSize: '0.8rem' }}>
@@ -289,7 +289,7 @@ export default function Landing() {
             { step: '01', title: 'Market Monitoring', desc: 'Tracks 1H and 5M candles with automatic provider failover.', icon: <Activity size={17} color="var(--accent-color)" /> },
             { step: '02', title: 'Technical Geometry', desc: 'Maps bias, liquidity sweeps, ATR displacement, and FVGs.', icon: <Target size={17} color="var(--accent-color)" /> },
             { step: '03', title: 'Macro Risk Gate', desc: 'Checks upcoming calendar events and vetoes extreme risk.', icon: <Shield size={17} color="var(--accent-color)" /> },
-            { step: '04', title: 'Deterministic Score', desc: 'Scores setups on strict geometry; discards below 65%.', icon: <BarChart2 size={17} color="var(--accent-color)" /> },
+            { step: '04', title: 'Deterministic Score', desc: 'Scores setups on strict geometry; discards below 40%.', icon: <BarChart2 size={17} color="var(--accent-color)" /> },
             { step: '05', title: 'Telegram Delivery', desc: 'Pushes Entry, Stop, and Target alerts straight to subscribers.', icon: <Bell size={17} color="var(--accent-color)" /> },
           ].map((item) => (
             <div key={item.step} className="glass-card how-card" style={{ padding: '0.95rem 1.05rem' }}>

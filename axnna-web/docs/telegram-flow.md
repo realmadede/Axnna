@@ -29,7 +29,7 @@ Subscribers can pause/stop alerts at any time from two surfaces:
 
 ## Independent Risk Gate & Bounded Retry Policy
 
-- Before delivery or paper-trade registration, `evaluateRiskGate` (`src/engine/RiskGate.ts`) verifies supported instrument allowlist, valid strategy state, active-session FX candle freshness (`<= 20m`, respecting Fri 22:00 UTC – Sun 22:00 UTC market close), setup eligibility (`ALERT_ELIGIBLE`), score (`>= 65`), setup age (`<= 30m`), structural SL/TP geometry, duplicate suppression, and fundamental availability/event risk. Decisions commit atomically via `env.DB.batch` (`risk_decisions` + `audit_events`).
+- Before delivery or paper-trade registration, `evaluateRiskGate` (`src/engine/RiskGate.ts`) verifies supported instrument allowlist, valid strategy state, active-session FX candle freshness (`<= 20m`, respecting Fri 22:00 UTC – Sun 22:00 UTC market close), setup eligibility (`ALERT_ELIGIBLE`), score (`>= 40`), setup age (`<= 30m`), structural SL/TP geometry, duplicate suppression, and fundamental availability/event risk. Decisions commit atomically via `env.DB.batch` (`risk_decisions` + `audit_events`).
 - Alerts dispatch only when `system_config.global_notifications_enabled !== 'false'`, `RiskGate` returns `'APPROVED'`, and `axnna_users.status = 'CONNECTED'` with `signal_notifications_enabled = 1`.
 - **Delivery statuses & claim locks (`notification_deliveries`):**
   - `SENDING`: Atomic pre-HTTP claim state preventing concurrent runs from double-sending.

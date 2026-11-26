@@ -8,7 +8,7 @@ export function SetupDiagram() {
             Sweep, Displacement, FVG &amp; Risk Gate
           </h3>
         </div>
-        <span className="admin-badge admin-badge--ok mono">SCORE &gt;= 65 REQUIRED</span>
+        <span className="admin-badge admin-badge--ok mono">SCORE &gt;= 40 REQUIRED</span>
       </div>
 
       <div className="setup-diagram-split">
@@ -84,7 +84,7 @@ export function SetupDiagram() {
             <strong style={{ color: 'var(--text-color)' }}>2. Displacement:</strong> High-body ATR impulse leaves a Fair Value Gap imbalance.
           </div>
           <div style={{ padding: '0.65rem 0.8rem', borderRadius: '8px', backgroundColor: 'var(--surface-elevated)', border: '1px solid var(--border-color)' }}>
-            <strong style={{ color: 'var(--text-color)' }}>3. Risk Gate:</strong> Evaluates macro event safety + score &gt;= 65 before Telegram delivery.
+            <strong style={{ color: 'var(--text-color)' }}>3. Risk Gate:</strong> Evaluates macro event safety + score &gt;= 40 before Telegram delivery.
           </div>
         </div>
       </div>
